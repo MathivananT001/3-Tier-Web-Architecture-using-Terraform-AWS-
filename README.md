@@ -278,29 +278,6 @@ terraform destroy -var-file="dev.tfvars" -var="master_password=YourSecurePasswor
 5. Regular backup testing
 6. Implement tagging strategy for cost allocation
 
-## Troubleshooting
-
-### instances not registering with ALB target group
-
-Check instance security group allows traffic from ALB:
-```bash
-aws ec2 describe-security-groups --group-ids <web-sg-id>
-```
-
-### RDS connection refused
-
-Ensure:
-1. App tier security group has MySQL (3306) inbound rule from RDS SG
-2. RDS is in correct subnets
-3. RDS endpoint is correct
-
-### Session Manager not working
-
-Ensure:
-1. EC2 instances have IAM role with `AmazonSSMManagedInstanceCore` policy
-2. Instance has Systems Manager Agent (included in Amazon Linux 2)
-3. Instance has outbound internet access (via NAT Gateway)
-
 ## Contributing
 
 To extend this architecture:
@@ -309,48 +286,6 @@ To extend this architecture:
 2. Add module composition to `environments/dev/main.tf`
 3. Add outputs and variables as needed
 4. Test with `terraform plan` before applying
-
-## Support
-
-For issues or improvements, please:
-- Check Terraform logs: `TF_LOG=DEBUG terraform apply`
-- Review AWS CloudTrail for API errors
-- Check EC2 instance user data logs: `/var/log/cloud-init-output.log`
-
-## License
-
-MIT License - Feel free to use and modify for your needs.
-
-## Terraform Commands Reference
-
-```bash
-# Initialize backend and modules
-terraform init
-
-# Format HCL code
-terraform fmt -recursive
-
-# Validate configuration
-terraform validate
-
-# Plan changes
-terraform plan -var-file="dev.tfvars" -var="master_password=YourPW"
-
-# Apply changes
-terraform apply -var-file="dev.tfvars" -var="master_password=YourPW"
-
-# Destroy resources
-terraform destroy -var-file="dev.tfvars" -var="master_password=YourPW"
-
-# Show current state
-terraform show
-
-# List resources in state
-terraform state list
-
-# Show specific resource details
-terraform state show module.network.aws_vpc.main
-```
 
 ---
 
